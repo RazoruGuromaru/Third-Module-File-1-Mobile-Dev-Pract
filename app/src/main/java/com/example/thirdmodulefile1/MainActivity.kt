@@ -1,35 +1,57 @@
 package com.example.thirdmodulefile1
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.Modifier
-import com.example.thirdmodulefile1.ui.ListSample
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
+import com.example.thirdmodulefile1.ui.AdaptiveApp
 import com.example.thirdmodulefile1.ui.theme.ThirdModuleFile1Theme
 
 class MainActivity : ComponentActivity() {
-    @OptIn(ExperimentalMaterial3Api::class)
+
+    companion object {
+        private const val TAG = "MainActivityLifecycle"
+    }
+
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Log.d(TAG, "onCreate() вызван")
+
         enableEdgeToEdge()
         setContent {
             ThirdModuleFile1Theme {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize(),
-                    topBar = {
-                        TopAppBar(title = { Text(text = "Модуль 3 — Список") })
-                    },
-                ) { innerPadding ->
-                    ListSample(modifier = Modifier.padding(innerPadding))
-                }
+                val windowSizeClass = calculateWindowSizeClass(this@MainActivity)
+                AdaptiveApp(windowWidthSizeClass = windowSizeClass.widthSizeClass)
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        Log.d(TAG, "onStart() вызван")
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Log.d(TAG, "onResume() вызван")
+    }
+
+    override fun onPause() {
+        Log.d(TAG, "onPause() вызван")
+        super.onPause()
+    }
+
+    override fun onStop() {
+        Log.d(TAG, "onStop() вызван")
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        Log.d(TAG, "onDestroy() вызван")
+        super.onDestroy()
     }
 }

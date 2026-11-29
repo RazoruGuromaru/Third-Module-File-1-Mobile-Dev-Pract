@@ -46,3 +46,5 @@ val cardList: List<CardItem> = listOf(
         content = "Цифра 7 с тенью.",
     ),
 )
+
+fun cardByTitle(title: String?): CardItem? = cardList.firstOrNull { it.title == title }
